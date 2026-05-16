@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: senat-dsi-assist
+    runtime: python
+    buildCommand: pip install gunicorn
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    envVars:
+      - key: PORT
+        value: 10000
+    disk:
+      name: senat-data
+      mountPath: /data
+      sizeGB: 1
